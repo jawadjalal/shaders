@@ -23,9 +23,9 @@ The dither finish remixes its Bayer screen, contrast curve and palettes
 asciicn (https://github.com/opencoredev/asciicn), MIT License, (c) opencoredev.
 The ASCII finish uses its standard tone ramp and its paper and dark-glass looks.
 
-webgl-noise (https://github.com/ashima/webgl-noise), MIT License,
-(c) 2011 Ashima Arts and Stefan Gustavson; (c) 2021 Stefan Gustavson and Ian McEwan.
-The 2D simplex noise in src/glsl.ts.
+Noise: value noise read from a texture with hardware filtering and a smoothstep, a technique
+published by Inigo Quilez (iquilezles.org). An early version used 2D simplex noise from
+ashima/webgl-noise (MIT); it was replaced because it cost ~10x more per pixel at 4K.
 
 PCG hash: Mark Jarzynski and Marc Olano, "Hash Functions for GPU Rendering",
 Journal of Computer Graphics Techniques, 2020.

@@ -13,7 +13,7 @@ export const caustics: Effect = {
   glsl: `
 float cz(vec2 p){float c=0.;
 for(int i=0;i<3;i++){float k=float(i);vec2 o=orbit(.6+.25*k,float(i+1));
-c+=pow(1.-abs(noise(p*(1.+k*.55)+o+k*7.3)),7.);}return c;}
+c+=pow(1.-abs(noise(p*(1.+k*.55)+o+k*7.3)*1.6),7.);p=ROT*p;}return c;}
 vec3 fx(vec2 u,vec2 px){
 vec2 p=u*vec2(R.x/R.y,1)*(2.+P.x*7.)+seed();
 float e=.015,c=cz(p);

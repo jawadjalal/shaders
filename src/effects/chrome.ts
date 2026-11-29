@@ -12,8 +12,8 @@ export const chrome: Effect = {
   ],
   glsl: `
 float H(vec2 u){vec2 a=vec2(R.x/R.y,1),p=u*a*1.1+seed(),o=orbit(.35,1.);
-vec2 q=p+(.3+P.y*.8)*vec2(noise(p*.6+o),noise(p*.6-o.yx+4.));
-return lum(imgL(u+(q-p)*.04,4.5))*.9+.55*noise(q*.9-o*.5);}
+vec2 q=p+(.6+P.y*1.4)*vec2(noise(ROT*p*.6+o),noise(p*.6-o.yx+4.));
+return lum(imgL(u+(q-p)*.04,4.5))*.8+1.1*noise(ROT*q*.9-o*.5);}
 vec3 fx(vec2 u,vec2 px){
 float e=4./R.y,h=H(u);
 vec2 n=vec2(H(u+vec2(e,0))-h,H(u+vec2(0,e))-h)/e*.01*(.3+P.x*1.4);

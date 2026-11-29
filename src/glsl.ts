@@ -8,7 +8,8 @@
 //   IR  the input's size in pixels       K  palette by role: ground, ink, accent, support
 //   G   the same four colours sorted dark to light
 //
-// Noise: 2D simplex noise from ashima/webgl-noise (MIT, Ian McEwan and Stefan Gustavson).
+// Noise: smooth value noise from a 256x256 texture N (one fetch per call, Inigo Quilez's hardware-filtered
+// trick). The texture is filled by the engine from the PCG hash, so it is the same on every machine.
 // Hash: PCG (Jarzynski and Olano, "Hash Functions for GPU Rendering", 2020), integer-only so the
 // same seed gives the same pixels on any GPU that does IEEE integer maths.
 
@@ -22,7 +23,7 @@ uniform vec2 R,IR;
 uniform float T,S,D;
 uniform vec3 P;
 uniform vec3 K[4],G[4];
-uniform sampler2D I;
+uniform sampler2D I,N;
 out vec4 O;
 #define TAU 6.2831853
 vec2 fit(vec2 u){float a=R.x/R.y,b=IR.x/IR.y;return(u-.5)*(a>b?vec2(1,b/a):vec2(a/b,1))+.5;}
@@ -36,19 +37,9 @@ vec2 hash2(vec2 p){return vec2(hash(p),hash(p+vec2(37,91)));}
 vec2 seed(){return vec2(float(pcg(uint(S))&1023u),float(pcg(uint(S)+7u)&1023u))*.137;}
 vec2 orbit(float r,float k){return r*vec2(cos(T*k),sin(T*k));}
 float bayer(vec2 p){uvec2 q=uvec2(p)&7u;uint x=q.x^q.y,y=q.y;return float(((x&1u)<<5)|((y&1u)<<4)|((x&2u)<<2)|((y&2u)<<1)|((x&4u)>>1)|((y&4u)>>2))/64.+1./128.;}
-vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}
-vec2 m289(vec2 x){return x-floor(x*(1./289.))*289.;}
-vec3 perm(vec3 x){return m289(((x*34.)+10.)*x);}
-float noise(vec2 v){
-const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
-vec2 i=floor(v+dot(v,C.yy)),x0=v-i+dot(i,C.xx),i1=(x0.x>x0.y)?vec2(1,0):vec2(0,1);
-vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=m289(i);
-vec3 p=perm(perm(i.y+vec3(0,i1.y,1))+i.x+vec3(0,i1.x,1));
-vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m*=m;m*=m;
-vec3 x=2.*fract(p*C.www)-1.,h=abs(x)-.5,a0=x-floor(x+.5);
-m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
-vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(m,g);}
-float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p+orbit(.4,float(i+1)));p=p*2.03+17.;a*=.5;}return s;}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return textureLod(N,(i+f+.5)/256.,0.).r*2.-1.;}
+const mat2 ROT=mat2(.8,.6,-.6,.8);
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p+orbit(.4,float(i+1)));p=ROT*p*2.03+17.;a*=.5;}return s*1.6;}
 `;
 
 export const MAIN = `

@@ -13,7 +13,7 @@ export const topo: Effect = {
   ],
   glsl: `
 vec3 fx(vec2 u,vec2 px){
-float h=lum(imgL(u,5.))+.035*noise(u*vec2(R.x/R.y,1)*2.5+orbit(.5,1.)+seed());
+vec2 e=vec2(6.,-6.)/R.y*D;float h=.25*lum(imgL(u+e.xx,4.2)+imgL(u+e.xy,4.2)+imgL(u+e.yx,4.2)+imgL(u+e.yy,4.2))+.035*noise(u*vec2(R.x/R.y,1)*2.5+orbit(.5,1.)+seed());
 float v=h*(10.+P.x*46.)-T/TAU,f=fract(v),w=fwidth(v)*(.9+P.y*2.6);
 float line=1.-smoothstep(0.,w,min(f,1.-f));
 float mj=fract(v/5.);float major=1.-smoothstep(0.,w*1.9/5.,min(mj,1.-mj)*1.);

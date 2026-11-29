@@ -192,7 +192,7 @@ export function Hero() {
         <h2 id="credits">Credits</h2>
         <p>
           Dither and ASCII are remixed from <a href="https://github.com/opencoredev/dithercn">dithercn</a> and <a href="https://github.com/opencoredev/asciicn">asciicn</a> (MIT). Liquid chrome, water, paper, halftone dots and glass follow{' '}
-          <a href="https://github.com/paper-design/shaders">Paper Shaders</a> (Apache-2.0, NOTICE kept). Noise is <a href="https://github.com/ashima/webgl-noise">ashima/webgl-noise</a> (MIT). All {photos.length} photos are public domain or CC0; each one's source is in{' '}
+          <a href="https://github.com/paper-design/shaders">Paper Shaders</a> (Apache-2.0, NOTICE kept). Noise is texture-filtered value noise after Inigo Quilez. All {photos.length} photos are public domain or CC0; each one's source is in{' '}
           <a href="https://github.com/jawadjalal/shaders/blob/main/CREDITS.md">CREDITS.md</a>.
         </p>
       </div>

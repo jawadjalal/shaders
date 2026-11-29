@@ -19,7 +19,7 @@ import { photo, dither } from '@/components/shaders/effects';
 
 ## What's in it
 
-- **A WebGL2 engine you own.** 8.5 kB minified, 3.96 kB gzipped (core, shared GLSL and `mount`), no dependencies. One full-screen triangle, at most two passes.
+- **A WebGL2 engine you own.** 8.6 kB minified, 3.83 kB gzipped (core, shared GLSL and `mount`), no dependencies. One full-screen triangle, at most two passes.
 - **8 bases**, each reading the photo: photo, liquid chrome, water caustics, smoke, topographic lines, cells, film grain, paper.
 - **9 finishes**, each reading the base: dither, ASCII, halftone dots, halftone lines, two-colour riso, scanlines, glass, pixel sort, posterize.
 - **24 recipes**, each a shadcn registry item: `npx shadcn@latest add https://captain-shaders.vercel.app/r/<recipe>.json`.
@@ -38,8 +38,8 @@ import { photo, dither } from '@/components/shaders/effects';
 
 | | |
 |---|---|
-| Engine | 8,493 B min, 3,960 B gzip |
-| Largest recipe on its own (two effects + values) | 896 B gzip (budget 4 kB) |
+| Engine | 8,631 B min, 3,830 B gzip |
+| Largest recipe on its own (two effects + values) | 913 B gzip (budget 4 kB) |
 | Largest recipe with the engine | 4,756 B gzip |
 | Tests | 22 unit (vitest), e2e (Playwright): axe on every panel, phone and docs; keyboard; reduced motion; no WebGL2; 4K PNG; MP4; 24 pixel hashes; seamless loops |
 | GPU time | run [/perf](https://captain-shaders.vercel.app/perf) on your own device |
@@ -59,4 +59,4 @@ npm run registry      # rebuild r/ and registry.json
 
 ## Credits
 
-Dither and ASCII are remixed from [dithercn](https://github.com/opencoredev/dithercn) and [asciicn](https://github.com/opencoredev/asciicn) (MIT). Liquid chrome, water, paper, halftone dots and glass follow [Paper Shaders](https://github.com/paper-design/shaders) (Apache-2.0; their notice is in [NOTICE](NOTICE)). Simplex noise is [ashima/webgl-noise](https://github.com/ashima/webgl-noise) (MIT). No lygia: its licence isn't free for commercial use.
+Dither and ASCII are remixed from [dithercn](https://github.com/opencoredev/dithercn) and [asciicn](https://github.com/opencoredev/asciicn) (MIT). Liquid chrome, water, paper, halftone dots and glass follow [Paper Shaders](https://github.com/paper-design/shaders) (Apache-2.0; their notice is in [NOTICE](NOTICE)). Noise is texture-filtered value noise after Inigo Quilez; an early build used [ashima/webgl-noise](https://github.com/ashima/webgl-noise) (MIT) and dropped it for speed. No lygia: its licence isn't free for commercial use.

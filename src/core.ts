@@ -83,7 +83,20 @@ interface Program {
   u: Record<string, WebGLUniformLocation | null>;
 }
 
-const UNIFORMS = ['R', 'IR', 'T', 'S', 'D', 'P', 'K', 'G', 'I'] as const;
+const UNIFORMS = ['R', 'IR', 'T', 'S', 'D', 'P', 'K', 'G', 'I', 'N'] as const;
+
+/** 256x256 noise, filled from the integer PCG hash so every machine gets the same bytes. */
+export function noiseBytes(): Uint8Array {
+  const out = new Uint8Array(256 * 256 * 4);
+  let s = 0x9e3779b9 >>> 0;
+  for (let i = 0; i < out.length; i++) {
+    s = (Math.imul(s, 747796405) + 2891336453) >>> 0;
+    let w = Math.imul(((s >>> ((s >>> 28) + 4)) ^ s) >>> 0, 277803737) >>> 0;
+    w = ((w >>> 22) ^ w) >>> 0;
+    out[i] = w & 255;
+  }
+  return out;
+}
 
 export function createEngine(canvas: HTMLCanvasElement | OffscreenCanvas, options: EngineOptions = {}): Engine | null {
   const gl = canvas.getContext('webgl2', {
@@ -103,6 +116,7 @@ export function createEngine(canvas: HTMLCanvasElement | OffscreenCanvas, option
   let programs = new Map<string, Program>();
   let vao: WebGLVertexArrayObject | null = null;
   let photo: WebGLTexture | null = null;
+  let noiseTex: WebGLTexture | null = null;
   let target: { fb: WebGLFramebuffer; tex: WebGLTexture; w: number; h: number } | null = null;
   let pal = paletteUniforms();
   let lost = false;
@@ -174,6 +188,13 @@ export function createEngine(canvas: HTMLCanvasElement | OffscreenCanvas, option
     target = null;
     photo = null;
     vao = gl.createVertexArray();
+    noiseTex = gl.createTexture()!;
+    gl.bindTexture(gl.TEXTURE_2D, noiseTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, noiseBytes());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     upload();
   };
 
@@ -183,6 +204,10 @@ export function createEngine(canvas: HTMLCanvasElement | OffscreenCanvas, option
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.uniform1i(u.I!, 0);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, noiseTex);
+    gl.uniform1i(u.N!, 1);
+    gl.activeTexture(gl.TEXTURE0);
     gl.uniform2f(u.R!, w, h);
     gl.uniform2f(u.IR!, iw, ih);
     gl.uniform1f(u.T!, (((phase % 1) + 1) % 1) * Math.PI * 2);
@@ -263,6 +288,7 @@ export function createEngine(canvas: HTMLCanvasElement | OffscreenCanvas, option
         gl.deleteTexture(target.tex);
       }
       if (photo) gl.deleteTexture(photo);
+      if (noiseTex) gl.deleteTexture(noiseTex);
       programs.clear();
     },
   };

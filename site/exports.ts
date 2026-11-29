@@ -104,7 +104,8 @@ export function glslCode(s: State): string {
 //   vec3  K[4] palette by role, sRGB 0..1: ground, ink, accent, support ${s.palette.join(' ')}
 //   vec3  G[4] the same four sorted dark to light
 //   sampler2D I  the input, uploaded with UNPACK_FLIP_Y and mipmaps
-// Noise: ashima/webgl-noise (MIT). See LICENSE and NOTICE in github.com/jawadjalal/shaders.
+//   sampler2D N  256x256 RGBA noise (REPEAT, LINEAR); fill it with noiseBytes() from core.ts
+// See LICENSE and NOTICE in github.com/jawadjalal/shaders.
 `;
   return `${head}
 // ---- vertex ----
