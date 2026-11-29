@@ -11,3 +11,4 @@ images/raw
 .env.local
 site/gen
 site/public/v
+.env*
