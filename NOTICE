@@ -1,0 +1,33 @@
+Captain shaders
+Copyright (c) 2026 Jawad Jalal. MIT licensed; see LICENSE.
+
+This project includes work remixed from the following projects. Their notices are kept here.
+
+----------------------------------------------------------------------
+Paper Shaders (https://github.com/paper-design/shaders), Apache License 2.0.
+The liquid chrome, water caustics, paper, halftone dots and fluted glass effects
+follow techniques from Paper Shaders. Their NOTICE file reads:
+
+    Powered by Paper Shaders:
+    https://shaders.paper.design
+
+A copy of the Apache License 2.0 is at https://www.apache.org/licenses/LICENSE-2.0.
+The changes: rewritten from scratch for this engine's two-pass, photo-first model,
+looping on a single phase and seeded with an integer hash.
+
+----------------------------------------------------------------------
+dithercn (https://github.com/opencoredev/dithercn), MIT License, (c) opencoredev.
+The dither finish remixes its Bayer screen, contrast curve and palettes
+(newsprint, riso, Game Boy).
+
+asciicn (https://github.com/opencoredev/asciicn), MIT License, (c) opencoredev.
+The ASCII finish uses its standard tone ramp and its paper and dark-glass looks.
+
+webgl-noise (https://github.com/ashima/webgl-noise), MIT License,
+(c) 2011 Ashima Arts and Stefan Gustavson; (c) 2021 Stefan Gustavson and Ian McEwan.
+The 2D simplex noise in src/glsl.ts.
+
+PCG hash: Mark Jarzynski and Marc Olano, "Hash Functions for GPU Rendering",
+Journal of Computer Graphics Techniques, 2020.
+
+Photographs: public domain or CC0. Every source and licence is listed in CREDITS.md.

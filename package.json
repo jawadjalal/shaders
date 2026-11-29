@@ -1,0 +1,45 @@
+{
+  "name": "captain-shaders",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A free shader creator for backgrounds that don't look like every AI gradient: a real photo plus one effect. A tiny WebGL2 engine you own, 17 effects, 24 recipes, React, plain HTML, raw GLSL and a shadcn registry.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://captain-shaders.vercel.app",
+  "repository": { "type": "git", "url": "git+https://github.com/jawadjalal/shaders.git" },
+  "scripts": {
+    "dev": "vite",
+    "runtime": "node scripts/runtime.mjs",
+    "build:site": "node scripts/runtime.mjs && vite build && node scripts/registry.mjs --out site-dist/r",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "size": "node scripts/size.mjs",
+    "registry": "node scripts/registry.mjs",
+    "registry:typecheck": "node scripts/registry.mjs --typecheck",
+    "images": "node scripts/images.mjs",
+    "stills": "node scripts/stills.mjs"
+  },
+  "peerDependencies": { "react": ">=18.2", "react-dom": ">=18.2" },
+  "peerDependenciesMeta": { "react": { "optional": true }, "react-dom": { "optional": true } },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@playwright/test": "1.56.1",
+    "@types/node": "22.15.29",
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.5",
+    "@vitejs/plugin-react": "4.5.0",
+    "esbuild": "0.25.5",
+    "jsdom": "26.1.0",
+    "mp4-muxer": "5.2.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "typescript": "5.8.3",
+    "vite": "6.3.5",
+    "vitest": "3.1.4"
+  },
+  "optionalDependencies": {
+    "sharp": "0.34.2"
+  },
+  "keywords": ["shader", "webgl2", "glsl", "background", "dither", "ascii", "halftone", "riso", "react", "shadcn", "captain"]
+}

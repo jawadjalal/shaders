@@ -1,0 +1,13 @@
+node_modules
+site-dist
+.registry-check
+test-results
+playwright-report
+demo/out
+demo/f
+images/raw
+.DS_Store
+.vercel
+.env.local
+site/gen
+site/public/v

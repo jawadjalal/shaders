@@ -1,0 +1,39 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node scripts/runtime.mjs
+      - run: npm run typecheck
+      - run: npm test
+      - name: Every recipe under 4 kB gzip, engine under 8 kB
+        run: npm run size
+      - name: shadcn registry is current
+        run: npm run registry && git diff --exit-code -- r registry.json
+      - name: Registry items type-check standalone (T3-strict)
+        run: npm run registry:typecheck
+  e2e:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:site
+      - name: e2e, axe and per-recipe pixel hashes (SwiftShader)
+        run: npm run e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-traces, path: test-results }

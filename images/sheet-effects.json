@@ -1,0 +1,20 @@
+[
+ {"base":"photo","image":"great-wave"},
+ {"base":"chrome","image":"beni-hasan"},
+ {"base":"caustics","image":"glacier-ice"},
+ {"base":"smoke","image":"saturn"},
+ {"base":"topo","image":"mars-polar-dunes"},
+ {"base":"cells","image":"moss"},
+ {"base":"grain","image":"obelisk"},
+ {"base":"paper","image":"sea-sete"},
+ {"base":"photo","finish":"dither","image":"great-wave"},
+ {"base":"photo","finish":"ascii","image":"earthrise","palette":["#070A07","#8CFF9B","#E8FFB0","#2F5E36"]},
+ {"base":"photo","finish":"halftone","image":"opera-sculpture"},
+ {"base":"photo","finish":"lines","image":"sentinel-dome"},
+ {"base":"photo","finish":"riso","image":"fontainebleau","palette":["#F3EFE6","#0B6E6E","#EE4B3E","#A7B3AA"]},
+ {"base":"photo","finish":"scanlines","image":"city-lights"},
+ {"base":"photo","finish":"glass","image":"sun"},
+ {"base":"photo","finish":"sort","image":"moon-glint"},
+ {"base":"photo","finish":"posterize","image":"lunar-module","palette":["#123A6B","#F2EFE6","#7FA7CF","#0A1F3C"]},
+ {"base":"chrome","finish":"dither","image":"beni-hasan"}
+]

@@ -1,0 +1,1147 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "captain-shaders",
+  "homepage": "https://captain-shaders.vercel.app",
+  "items": [
+    {
+      "name": "shader",
+      "type": "registry:component",
+      "title": "Captain shader",
+      "description": "A real photo plus one effect, as a background: a ~8 kB WebGL2 engine you own, a React <Shader>, and all 17 effects (8 bases, 9 finishes). Seeded, looping, reduced-motion and no-WebGL2 safe. https://captain-shaders.vercel.app",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/ascii.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/ascii.ts"
+        },
+        {
+          "path": "src/effects/caustics.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/caustics.ts"
+        },
+        {
+          "path": "src/effects/cells.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/cells.ts"
+        },
+        {
+          "path": "src/effects/chrome.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/chrome.ts"
+        },
+        {
+          "path": "src/effects/dither.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/dither.ts"
+        },
+        {
+          "path": "src/effects/glass.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/glass.ts"
+        },
+        {
+          "path": "src/effects/grain.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/grain.ts"
+        },
+        {
+          "path": "src/effects/halftone.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/halftone.ts"
+        },
+        {
+          "path": "src/effects/lines.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/lines.ts"
+        },
+        {
+          "path": "src/effects/paper.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/paper.ts"
+        },
+        {
+          "path": "src/effects/photo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/photo.ts"
+        },
+        {
+          "path": "src/effects/posterize.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/posterize.ts"
+        },
+        {
+          "path": "src/effects/riso.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/riso.ts"
+        },
+        {
+          "path": "src/effects/scanlines.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/scanlines.ts"
+        },
+        {
+          "path": "src/effects/smoke.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/smoke.ts"
+        },
+        {
+          "path": "src/effects/sort.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/sort.ts"
+        },
+        {
+          "path": "src/effects/topo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/topo.ts"
+        },
+        {
+          "path": "src/effects/index.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "wave-dither",
+      "type": "registry:component",
+      "title": "Wave, dithered",
+      "description": "Photo + dither over \"[The Great Wave, Sète]\", Gustave Le Gray, 1857 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=wave-dither",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/photo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/photo.ts"
+        },
+        {
+          "path": "src/effects/dither.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/dither.ts"
+        },
+        {
+          "path": "src/recipes/wave-dither.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/wave-dither.tsx"
+        }
+      ]
+    },
+    {
+      "name": "temple-chrome",
+      "type": "registry:component",
+      "title": "Temple chrome",
+      "description": "Liquid chrome over \"Béni-Haçan, Architecture Hypogéene - Tombeau d'Amoneï\", Félix Teynard, 1851–52, printed 1853–54 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=temple-chrome",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/chrome.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/chrome.ts"
+        },
+        {
+          "path": "src/recipes/temple-chrome.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/temple-chrome.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glacier-caustics",
+      "type": "registry:component",
+      "title": "Glacier caustics",
+      "description": "Water caustics over \"Ice Texture\", Jenn Richardson, Unknown (Wikimedia Commons, CC0). Captain shaders. https://captain-shaders.vercel.app/#r=glacier-caustics",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/caustics.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/caustics.ts"
+        },
+        {
+          "path": "src/recipes/glacier-caustics.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/glacier-caustics.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sea-smoke",
+      "type": "registry:component",
+      "title": "Sea smoke",
+      "description": "Smoke over \"Mediterranean Sea - Sète\", Gustave Le Gray, 1857 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=sea-smoke",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/smoke.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/smoke.ts"
+        },
+        {
+          "path": "src/recipes/sea-smoke.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/sea-smoke.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dune-contours",
+      "type": "registry:component",
+      "title": "Dune contours",
+      "description": "Topographic over \"Polar Dunes\", NASA, 2010-07-28 (NASA, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=dune-contours",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/topo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/topo.ts"
+        },
+        {
+          "path": "src/recipes/dune-contours.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/dune-contours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "moss-cells",
+      "type": "registry:component",
+      "title": "Moss cells",
+      "description": "Cells over \"CLOSEUP OF MOSS, ONE OF THE MOST IMPORTANT FOREST GROUND COVERS IN THE DOUGLAS FIR FOREST COUNTRY IN OLYMPIC NATIONAL... - NARA - 555020\", Unknown, 1973-07-00 (Wikimedia Commons, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=moss-cells",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/cells.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/cells.ts"
+        },
+        {
+          "path": "src/recipes/moss-cells.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/moss-cells.tsx"
+        }
+      ]
+    },
+    {
+      "name": "obelisk-film",
+      "type": "registry:component",
+      "title": "Obelisk on film",
+      "description": "Film grain over \"[Egyptian Obelisk, \"Cleopatra's Needle,\" in Alexandria, Egypt]\", Francis Frith, ca. 1870 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=obelisk-film",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/grain.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/grain.ts"
+        },
+        {
+          "path": "src/recipes/obelisk-film.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/obelisk-film.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agde-paper",
+      "type": "registry:component",
+      "title": "Agde on paper",
+      "description": "Paper over \"Mediterranean with Mount Agde\", Gustave Le Gray, 1857 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=agde-paper",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/paper.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/paper.ts"
+        },
+        {
+          "path": "src/recipes/agde-paper.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/agde-paper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "earth-ascii",
+      "type": "registry:component",
+      "title": "Earth in ASCII",
+      "description": "Photo + ascii over \"View of the Earth seen by the Apollo 17 crew traveling toward the moon\", NASA, 1972-12-07 (NASA, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=earth-ascii",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/photo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/photo.ts"
+        },
+        {
+          "path": "src/effects/ascii.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/ascii.ts"
+        },
+        {
+          "path": "src/recipes/earth-ascii.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/earth-ascii.tsx"
+        }
+      ]
+    },
+    {
+      "name": "opera-halftone",
+      "type": "registry:component",
+      "title": "Opera halftone",
+      "description": "Photo + halftone dots over \"Le Nouvel Opéra de Paris (Sculpture Ornementale)\", Louis-Emile Durandelle, 1865–72 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=opera-halftone",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/photo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/photo.ts"
+        },
+        {
+          "path": "src/effects/halftone.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/halftone.ts"
+        },
+        {
+          "path": "src/recipes/opera-halftone.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/opera-halftone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dome-engraving",
+      "type": "registry:component",
+      "title": "Dome engraving",
+      "description": "Photo + halftone lines over \"View from the Sentinel Dome, Yosemite\", Carleton E. Watkins, 1865–66 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=dome-engraving",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/photo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/photo.ts"
+        },
+        {
+          "path": "src/effects/lines.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/lines.ts"
+        },
+        {
+          "path": "src/recipes/dome-engraving.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/dome-engraving.tsx"
+        }
+      ]
+    },
+    {
+      "name": "oak-riso",
+      "type": "registry:component",
+      "title": "Oak riso",
+      "description": "Photo + riso over \"Tree Study, Forest of Fontainebleau\", Gustave Le Gray, ca. 1856 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=oak-riso",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/photo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/photo.ts"
+        },
+        {
+          "path": "src/effects/riso.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/riso.ts"
+        },
+        {
+          "path": "src/recipes/oak-riso.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/oak-riso.tsx"
+        }
+      ]
+    },
+    {
+      "name": "moon-broadcast",
+      "type": "registry:component",
+      "title": "Moon broadcast",
+      "description": "Photo + scanlines over \"Apollo 11 Mission image - Lunar surface and horizon\", NASA, 1969-07-20 (NASA, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=moon-broadcast",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/photo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/photo.ts"
+        },
+        {
+          "path": "src/effects/scanlines.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/scanlines.ts"
+        },
+        {
+          "path": "src/recipes/moon-broadcast.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/moon-broadcast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sun-glass",
+      "type": "registry:component",
+      "title": "Sun through glass",
+      "description": "Photo + glass over \"Image of Sun From NASA's Solar Dynamics Observatory\", NASA, 2025-09-15 (NASA, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=sun-glass",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/photo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/photo.ts"
+        },
+        {
+          "path": "src/effects/glass.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/glass.ts"
+        },
+        {
+          "path": "src/recipes/sun-glass.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/sun-glass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "snow-sort",
+      "type": "registry:component",
+      "title": "Snow, sorted",
+      "description": "Photo + pixel sort over \"[The Ascent of Mont Blanc]\", Auguste-Rosalie Bisson, 1861 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=snow-sort",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/photo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/photo.ts"
+        },
+        {
+          "path": "src/effects/sort.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/sort.ts"
+        },
+        {
+          "path": "src/recipes/snow-sort.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/snow-sort.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lander-cyanotype",
+      "type": "registry:component",
+      "title": "Lander cyanotype",
+      "description": "Photo + posterize over \"Apollo 11 Mission image -  Lunar surface and Lunar Module\", NASA, 2009-12-23 (NASA, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=lander-cyanotype",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/photo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/photo.ts"
+        },
+        {
+          "path": "src/effects/posterize.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/posterize.ts"
+        },
+        {
+          "path": "src/recipes/lander-cyanotype.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/lander-cyanotype.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chrome-dither",
+      "type": "registry:component",
+      "title": "Chrome, dithered",
+      "description": "Liquid chrome + dither over \"Béni-Haçan, Architecture Hypogéene - Tombeau de Névothph\", Félix Teynard, 1851–52, printed 1853–54 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=chrome-dither",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/chrome.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/chrome.ts"
+        },
+        {
+          "path": "src/effects/dither.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/dither.ts"
+        },
+        {
+          "path": "src/recipes/chrome-dither.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/chrome-dither.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pool-halftone",
+      "type": "registry:component",
+      "title": "Pool halftone",
+      "description": "Water caustics + halftone dots over \"Snow-Ice Texture (12225319746)\", Shenandoah  National Park from Virginia, 2013-12-11 (Wikimedia Commons, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=pool-halftone",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/caustics.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/caustics.ts"
+        },
+        {
+          "path": "src/effects/halftone.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/halftone.ts"
+        },
+        {
+          "path": "src/recipes/pool-halftone.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/pool-halftone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "brig-smoke-ascii",
+      "type": "registry:component",
+      "title": "Brig in smoke",
+      "description": "Smoke + ascii over \"Brig on the Water\", Gustave Le Gray, 1856 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=brig-smoke-ascii",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/smoke.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/smoke.ts"
+        },
+        {
+          "path": "src/effects/ascii.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/ascii.ts"
+        },
+        {
+          "path": "src/recipes/brig-smoke-ascii.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/brig-smoke-ascii.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pass-contour-glass",
+      "type": "registry:component",
+      "title": "Pass behind glass",
+      "description": "Topographic + glass over \"The Manirung Pass\", Samuel Bourne, 1860s (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=pass-contour-glass",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/topo.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/topo.ts"
+        },
+        {
+          "path": "src/effects/glass.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/glass.ts"
+        },
+        {
+          "path": "src/recipes/pass-contour-glass.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/pass-contour-glass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bark-cells-gameboy",
+      "type": "registry:component",
+      "title": "Bark, Game Boy",
+      "description": "Cells + posterize over \"Closeup of birch bark (0604d7b9-389f-4758-8bfd-6e4746880597)\", NPS Photo, 2015 (Wikimedia Commons, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=bark-cells-gameboy",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/cells.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/cells.ts"
+        },
+        {
+          "path": "src/effects/posterize.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/posterize.ts"
+        },
+        {
+          "path": "src/recipes/bark-cells-gameboy.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/bark-cells-gameboy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "apollo-broadcast",
+      "type": "registry:component",
+      "title": "Apollo broadcast",
+      "description": "Film grain + scanlines over \"View of the Apollo 16 Lunar Module on the lunar surface\", NASA, 1971-04-20 (NASA, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=apollo-broadcast",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/grain.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/grain.ts"
+        },
+        {
+          "path": "src/effects/scanlines.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/scanlines.ts"
+        },
+        {
+          "path": "src/recipes/apollo-broadcast.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/apollo-broadcast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "oak-paper-riso",
+      "type": "registry:component",
+      "title": "Oak, riso print",
+      "description": "Paper + riso over \"Chêne dans les rochers à Fontainebleau\", Gustave Le Gray, 1849–52 (Met Open Access, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=oak-paper-riso",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/paper.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/paper.ts"
+        },
+        {
+          "path": "src/effects/riso.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/riso.ts"
+        },
+        {
+          "path": "src/recipes/oak-paper-riso.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/oak-paper-riso.tsx"
+        }
+      ]
+    },
+    {
+      "name": "earth-smoke-glass",
+      "type": "registry:component",
+      "title": "Earth, smoke and glass",
+      "description": "Smoke + glass over \"Photograph of Earth taken from Apollo 13 spacecraft during transearth journey\", NASA, 1970-04-14 (NASA, Public domain). Captain shaders. https://captain-shaders.vercel.app/#r=earth-smoke-glass",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/shaders/core.ts"
+        },
+        {
+          "path": "src/glsl.ts",
+          "type": "registry:component",
+          "target": "components/shaders/glsl.ts"
+        },
+        {
+          "path": "src/mount.ts",
+          "type": "registry:component",
+          "target": "components/shaders/mount.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/shader.tsx"
+        },
+        {
+          "path": "src/effects/smoke.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/smoke.ts"
+        },
+        {
+          "path": "src/effects/glass.ts",
+          "type": "registry:component",
+          "target": "components/shaders/effects/glass.ts"
+        },
+        {
+          "path": "src/recipes/earth-smoke-glass.tsx",
+          "type": "registry:component",
+          "target": "components/shaders/earth-smoke-glass.tsx"
+        }
+      ]
+    }
+  ]
+}

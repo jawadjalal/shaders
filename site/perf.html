@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Captain shaders perf</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+body{margin:0;padding:32px 20px;background:#f6f5f2;color:#111214;font:15px/1.5 'Instrument Sans',system-ui,sans-serif}
+main{max-width:860px;margin:0 auto}h1{font-weight:500;font-size:32px;margin:0 0 8px}p{color:#4f535b}
+button{height:40px;padding:6px 14px;border:0;border-radius:4px;background:#111214;color:#fff;font:500 14px system-ui;cursor:pointer}
+button:disabled{opacity:.5}:focus-visible{outline:none}button:focus-visible{background:#33363c}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:500;padding:6px 8px 6px 0}td{padding:6px 8px 6px 0;border-top:1px solid rgba(17,18,20,.1);color:#4f535b}
+canvas{position:absolute;left:-99999px;top:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Perf</h1>
+<p id="what">Renders every recipe offscreen at 3840×2160 and 1920×1080 and times the GPU. Uses GPU timer queries where the browser has them, else wall time with a sync after each frame.</p>
+<button id="run" type="button">Run on this device</button>
+<div id="out" role="status" aria-live="polite"></div>
+</main>
+<canvas id="c" aria-hidden="true"></canvas>
+<script type="module" src="./perf.ts"></script>
+</body>
+</html>
