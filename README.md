@@ -40,7 +40,7 @@ import { photo, dither } from '@/components/shaders/effects';
 |---|---|
 | Engine | 8,631 B min, 3,830 B gzip |
 | Largest recipe on its own (two effects + values) | 913 B gzip (budget 4 kB) |
-| Largest recipe with the engine | 4,756 B gzip |
+| Largest recipe with the engine | 4,655 B gzip |
 | Tests | 22 unit (vitest), e2e (Playwright): axe on every panel, phone and docs; keyboard; reduced motion; no WebGL2; 4K PNG; MP4; 24 pixel hashes; seamless loops |
 | GPU time | run [/perf](https://captain-shaders.vercel.app/perf) on your own device |
 

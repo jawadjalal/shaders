@@ -70,11 +70,37 @@ async function render(spec: Spec): Promise<{ hash: string; ms: number }> {
   return { hash: hex(await crypto.subtle.digest('SHA-256', px)), ms };
 }
 
+/** Two looks in one frame: `right` fills it, `left` covers [0, x]. For before/after and wipes. */
+async function split(left: Spec, right: Spec, x: number, line = false): Promise<string> {
+  const W = right.w ?? 320, H = right.h ?? 180;
+  const c2 = (split as unknown as { c?: HTMLCanvasElement }).c ?? ((split as unknown as { c?: HTMLCanvasElement }).c = document.createElement('canvas'));
+  c2.width = W;
+  c2.height = H;
+  const ctx = c2.getContext('2d')!;
+  await render(right);
+  ctx.drawImage(canvas, 0, 0);
+  const cut = Math.round(Math.max(0, Math.min(1, x)) * W);
+  if (cut > 0) {
+    await render(left);
+    ctx.drawImage(canvas, 0, 0, cut, H, 0, 0, cut, H);
+  }
+  if (line) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(cut - 1, 0, 3, H);
+  }
+  return c2.toDataURL('image/jpeg', 0.93);
+}
+const frame = async (s: Spec): Promise<string> => (await render(s), canvas.toDataURL('image/jpeg', 0.93));
+
 declare global {
   interface Window {
     __render: typeof render;
+    __split: typeof split;
+    __frame: typeof frame;
     __ready: boolean;
   }
 }
 window.__render = render;
+window.__split = split;
+window.__frame = frame;
 window.__ready = !!engine;
