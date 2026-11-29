@@ -30,15 +30,20 @@ await bench.goto(url + '/test.html');
 await bench.waitForFunction(() => window.__ready);
 const shot = (spec) => bench.evaluate((s) => window.__frame(s), { w: W, h: H, scale: 1.5, ...spec });
 const split = (l, r, x, line) => bench.evaluate(([l, r, x, line]) => window.__split(l, r, x, line), [{ w: W, h: H, scale: 1.5, ...l }, { w: W, h: H, scale: 1.5, ...r }, x, line]);
-const skip = (count) => n + count <= START;
+// ONLY=opener,title,tour,split,product,end re-renders just those shots over an existing take.
+const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
+let seg = '';
+const skip = (count) => n + count <= START || (ONLY && !ONLY.includes(seg));
 
+seg = 'opener';
 // 1. Payoff on frame 0: the photo turns into dither, a wipe across the frame, then the dither breathes.
 {
   const frames = 75;
   if (skip(frames)) n += frames;
   else
     for (let i = 0; i < frames; i++) {
-      const x = ease(clamp(i / 36));
+      // Starts with a band already dithered on frame 0, eases out so the first frames move most.
+      const x = 0.1 + 0.9 * (1 - Math.pow(1 - clamp(i / 34), 3));
       const phase = i / (FPS * 10);
       const d = { recipe: 'wave-dither', phase }, p = { recipe: 'wave-dither', finish: null, phase };
       await save(dataJpg(x >= 1 ? await shot(d) : await split(d, p, x, false)));
@@ -56,9 +61,11 @@ const card = async (html, frames) => {
   await page.close();
   for (let i = 0; i < frames; i++) await save(buf);
 };
-await card(`<div style="font-size:168px;font-weight:500;letter-spacing:-0.04em;line-height:.98">A real photo.<br>One effect.</div>`, 45);
+seg = 'title';
+await card(`<div style="font-size:250px;font-weight:500;letter-spacing:-0.04em;line-height:.98">A real photo.<br>One effect.</div>`, 45);
 
 // 3. Beat cuts, 1.6 s each, every one filling the frame and moving.
+seg = 'tour';
 const tour = ['glacier-caustics', 'earth-ascii', 'temple-chrome', 'lander-cyanotype', 'oak-riso', 'sea-smoke', 'opera-halftone', 'bark-cells-gameboy', 'sun-glass'];
 for (const id of tour) {
   const frames = 48;
@@ -69,6 +76,7 @@ for (const id of tour) {
   for (let i = 0; i < frames; i++) await save(dataJpg(await shot({ recipe: id, phase: 0.1 + i / (FPS * 6) })));
 }
 
+seg = 'split';
 // 4. Before and after in one frame: the cursor drags the divider across the lander.
 {
   const frames = 135;
@@ -90,18 +98,20 @@ for (const id of tour) {
 }
 await bench.close();
 
+seg = 'product';
 // 5. The real creator, cursor and all: pick a finish, drag a slider, shuffle.
 {
   const frames = 165;
   if (skip(frames)) n += frames;
   else {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 });
+    const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 2 });
     const page = await ctx.newPage();
     const end = n + frames;
-    await page.clock.install({ time: 0 });
     await page.goto(url + '/#r=dune-contours');
-    await page.clock.runFor(400);
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.stage canvas')).opacity === '1', null, { timeout: 60000 });
+    // Hold the real shader and step its phase ourselves, one frame per capture.
+    await page.evaluate(() => window.__shader.update({ paused: true }));
+    let phase = 0.1;
     await page.addStyleTag({ content: '#cur{position:fixed;left:0;top:0;width:28px;height:40px;z-index:99;pointer-events:none;will-change:transform}' });
     await page.evaluate(() => {
       const d = document.createElement('div');
@@ -113,11 +123,13 @@ await bench.close();
       const b = await loc.boundingBox();
       return { x: b.x + b.width / 2, y: b.y + b.height / 2, b };
     };
-    let cur = { x: 860, y: 260 };
+    let cur = { x: 640, y: 200 };
     const put = (p) => page.evaluate(({ x, y }) => (document.getElementById('cur').style.transform = `translate(${x - 2}px,${y - 2}px)`), p);
     const step = async () => {
-      await page.clock.runFor(1000 / FPS);
-      await save(await page.screenshot({ type: 'jpeg', quality: 93 }));
+      phase += 1 / (FPS * 10);
+      await page.evaluate((p) => window.__shader.drawAt(p), phase);
+      await page.waitForTimeout(40);
+      await save(await page.screenshot({ type: 'jpeg', quality: 93, timeout: 120000 }));
     };
     const move = async (to, frames) => {
       const a = { ...cur };
@@ -162,6 +174,7 @@ await bench.close();
   }
 }
 
+seg = 'end';
 // 6. End on the handle, held 3.5 s.
 await card(
   `<div style="font-size:124px;font-weight:500;letter-spacing:-0.035em;line-height:1">captain-shaders.vercel.app</div>
