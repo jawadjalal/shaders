@@ -492,6 +492,54 @@ export const photos: readonly Photo[] = [
   "category": "space",
   "width": 2400,
   "height": 1600
+ },
+ {
+  "id": "mccandless",
+  "title": "Bruce McCandless II, first untethered spacewalk, STS-41B",
+  "creator": "NASA",
+  "date": "1984-02-07",
+  "source": "NASA",
+  "page": "https://images.nasa.gov/details/s84-27017",
+  "licence": "Public domain",
+  "category": "space",
+  "width": 1905,
+  "height": 1229
+ },
+ {
+  "id": "bean-visor",
+  "title": "Astronaut Alan Bean holds Special Environmental Sample Container",
+  "creator": "NASA (Pete Conrad)",
+  "date": "1969-11-19",
+  "source": "NASA",
+  "page": "https://images.nasa.gov/details/as12-49-7278",
+  "licence": "Public domain",
+  "category": "space",
+  "width": 1920,
+  "height": 1133
+ },
+ {
+  "id": "aldrin",
+  "title": "Astronaut Edwin Aldrin walks on lunar surface near leg of Lunar Module",
+  "creator": "NASA (Neil Armstrong)",
+  "date": "1969-07-20",
+  "source": "NASA",
+  "page": "https://images.nasa.gov/details/as11-40-5903",
+  "licence": "Public domain",
+  "category": "space",
+  "width": 1920,
+  "height": 1874
+ },
+ {
+  "id": "saturn-v",
+  "title": "Apollo 11 Saturn V lifts off, Kennedy Space Center",
+  "creator": "NASA",
+  "date": "1969-07-16",
+  "source": "NASA",
+  "page": "https://images.nasa.gov/details/ksc-69pc-442",
+  "licence": "Public domain",
+  "category": "space",
+  "width": 1469,
+  "height": 826
  }
 ];
 

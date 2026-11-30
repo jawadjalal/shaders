@@ -2,7 +2,7 @@
 
 ## Photographs
 
-All 40 built-in photos are public domain or CC0. Each was checked against its source's own metadata (the Met's `isPublicDomain`, Wikimedia Commons' `LicenseShortName`). NASA photographs are public domain under NASA's media guidelines; NASA's API has no licence field, so that is the evidence. Some photos were cropped to remove museum mounts, captions or a burnt-in timestamp; the crop is in `images/manifest.json`. No photo is generated.
+All 44 built-in photos are public domain or CC0. Each was checked against its source's own metadata (the Met's `isPublicDomain`, Wikimedia Commons' `LicenseShortName`). NASA photographs are public domain under NASA's media guidelines; NASA's API has no licence field, so that is the evidence. Some photos were cropped to remove museum mounts, captions or a burnt-in timestamp; the crop is in `images/manifest.json`. No photo is generated.
 
 | Id | Title | By | Date | Source | Licence |
 |---|---|---|---|---|---|
@@ -46,6 +46,10 @@ All 40 built-in photos are public domain or CC0. Each was checked against its so
 | `sun` | [Image of Sun From NASA's Solar Dynamics Observatory](https://images.nasa.gov/details/PIA26681) | NASA | 2025-09-15 | NASA | Public domain |
 | `moon-glint` | [The Moon's glint beams off the Pacific Ocean](https://images.nasa.gov/details/iss071e456772) | NASA | 2024-07-18 | NASA | Public domain |
 | `city-lights` | [The city lights of Mexico's Yucatan peninsula](https://images.nasa.gov/details/iss072e518202) | NASA | 2025-01-23 | NASA | Public domain |
+| `mccandless` | [Bruce McCandless II, first untethered spacewalk, STS-41B](https://images.nasa.gov/details/s84-27017) | NASA | 1984-02-07 | NASA | Public domain |
+| `bean-visor` | [Astronaut Alan Bean holds Special Environmental Sample Container](https://images.nasa.gov/details/as12-49-7278) | NASA (Pete Conrad) | 1969-11-19 | NASA | Public domain |
+| `aldrin` | [Astronaut Edwin Aldrin walks on lunar surface near leg of Lunar Module](https://images.nasa.gov/details/as11-40-5903) | NASA (Neil Armstrong) | 1969-07-20 | NASA | Public domain |
+| `saturn-v` | [Apollo 11 Saturn V lifts off, Kennedy Space Center](https://images.nasa.gov/details/ksc-69pc-442) | NASA | 1969-07-16 | NASA | Public domain |
 
 ## Code
 

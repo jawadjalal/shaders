@@ -23,7 +23,7 @@ import { photo, dither } from '@/components/shaders/effects';
 - **8 bases**, each reading the photo: photo, liquid chrome, water caustics, smoke, topographic lines, cells, film grain, paper.
 - **9 finishes**, each reading the base: dither, ASCII, halftone dots, halftone lines, two-colour riso, scanlines, glass, pixel sort, posterize.
 - **24 recipes**, each a shadcn registry item: `npx shadcn@latest add https://captain-shaders.vercel.app/r/<recipe>.json`.
-- **40 public-domain and CC0 photos** from the Met, NASA and Wikimedia Commons. Sources and licences are in [CREDITS.md](CREDITS.md).
+- **44 public-domain and CC0 photos** from the Met, NASA and Wikimedia Commons. Sources and licences are in [CREDITS.md](CREDITS.md).
 - **Palettes** by role (ground, ink, accent, support). The creator reads any [palette-for-agents](https://palette-for-agents.vercel.app) link, its CSS, or plain hex codes.
 - **Exports**: React, one-file HTML, raw GLSL, the shadcn command, a prompt for your coding agent, a 4K PNG, a seamless MP4 loop (WebCodecs, in your browser), and a fallback still.
 

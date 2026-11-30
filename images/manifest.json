@@ -646,5 +646,75 @@
   "licence": "Public domain",
   "licenceEvidence": "NASA Image and Video Library item (center=JSC); no licence field in API, NASA media guidelines",
   "id": "city-lights"
+ },
+ {
+  "slug": "s84-27017",
+  "id": "mccandless",
+  "category": "space",
+  "title": "Bruce McCandless II, first untethered spacewalk, STS-41B",
+  "creator": "NASA",
+  "date": "1984-02-07",
+  "source": "NASA",
+  "page": "https://images.nasa.gov/details/s84-27017",
+  "download": "https://images-assets.nasa.gov/image/s84-27017/s84-27017~large.jpg",
+  "licence": "Public domain",
+  "licenceEvidence": "NASA media guidelines (images.nasa.gov)",
+  "crop": [
+   0,
+   0,
+   0,
+   0.36
+  ]
+ },
+ {
+  "slug": "as12-49-7278",
+  "id": "bean-visor",
+  "category": "space",
+  "title": "Astronaut Alan Bean holds Special Environmental Sample Container",
+  "creator": "NASA (Pete Conrad)",
+  "date": "1969-11-19",
+  "source": "NASA",
+  "page": "https://images.nasa.gov/details/as12-49-7278",
+  "download": "https://images-assets.nasa.gov/image/as12-49-7278/as12-49-7278~large.jpg",
+  "licence": "Public domain",
+  "licenceEvidence": "NASA media guidelines (images.nasa.gov)",
+  "crop": [
+   0,
+   0.03,
+   0,
+   0.38
+  ]
+ },
+ {
+  "slug": "as11-40-5903",
+  "id": "aldrin",
+  "category": "space",
+  "title": "Astronaut Edwin Aldrin walks on lunar surface near leg of Lunar Module",
+  "creator": "NASA (Neil Armstrong)",
+  "date": "1969-07-20",
+  "source": "NASA",
+  "page": "https://images.nasa.gov/details/as11-40-5903",
+  "download": "https://images-assets.nasa.gov/image/as11-40-5903/as11-40-5903~large.jpg",
+  "licence": "Public domain",
+  "licenceEvidence": "NASA media guidelines (images.nasa.gov)"
+ },
+ {
+  "slug": "ksc-69pc-442",
+  "id": "saturn-v",
+  "category": "space",
+  "title": "Apollo 11 Saturn V lifts off, Kennedy Space Center",
+  "creator": "NASA",
+  "date": "1969-07-16",
+  "source": "NASA",
+  "page": "https://images.nasa.gov/details/ksc-69pc-442",
+  "download": "https://images-assets.nasa.gov/image/ksc-69pc-442/ksc-69pc-442~large.jpg",
+  "licence": "Public domain",
+  "licenceEvidence": "NASA media guidelines (images.nasa.gov)",
+  "crop": [
+   0,
+   0.5,
+   0,
+   0.07
+  ]
  }
 ]
